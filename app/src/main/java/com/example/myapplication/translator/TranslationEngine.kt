@@ -1,6 +1,4 @@
-package com.example.myapplication.engine
-
-import com.example.myapplication.model.Language
+package com.example.myapplication.translator
 
 /**
  * 可擴充的翻譯引擎介面。

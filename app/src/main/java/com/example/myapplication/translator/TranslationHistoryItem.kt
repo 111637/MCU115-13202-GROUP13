@@ -1,4 +1,4 @@
-package com.example.myapplication.model
+package com.example.myapplication.translator
 
 import java.util.UUID
 

@@ -1,4 +1,4 @@
-package com.example.myapplication.model
+package com.example.myapplication.translator
 
 data class Language(
     val code: String,

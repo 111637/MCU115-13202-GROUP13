@@ -1,4 +1,4 @@
-package com.example.myapplication.viewmodel
+package com.example.myapplication.translator
 
 import android.app.Application
 import android.content.ClipData
@@ -8,10 +8,6 @@ import android.speech.tts.TextToSpeech
 import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myapplication.engine.MockTranslationEngine
-import com.example.myapplication.engine.TranslationEngine
-import com.example.myapplication.model.Language
-import com.example.myapplication.model.TranslationHistoryItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

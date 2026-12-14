@@ -1,6 +1,5 @@
-package com.example.myapplication.engine
+package com.example.myapplication.translator
 
-import com.example.myapplication.model.Language
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
