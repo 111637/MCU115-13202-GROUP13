@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Signature-level permission protecting write operations on the exported ContentProvider -->
+    <permission
+        android:name="com.example.app.permission.WRITE_CAMPUS_DATA"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.example.app.permission.WRITE_CAMPUS_DATA" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App程設期末專題">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.App程設期末專題"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Background Service: periodic telemetry flush + on-demand deal sync / batch upload -->
+        <service
+            android:name=".service.UsageTrackingService"
+            android:exported="false" />
+
+        <!-- Broadcast Receiver: exported for explicit demo/reminder broadcasts (campus event, daily reminder) -->
+        <receiver
+            android:name=".receiver.AppEventReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.app.ACTION_CAMPUS_EVENT" />
+                <action android:name="com.example.app.ACTION_DAILY_REMINDER" />
+                <action android:name="com.example.app.ACTION_SYNC_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Content Provider: externally readable for Expenses, Deals & PageDwellLogs demo queries; writes require app signature -->
+        <provider
+            android:name=".provider.CampusDataContentProvider"
+            android:authorities="com.example.app.provider"
+            android:exported="true"
+            android:writePermission="com.example.app.permission.WRITE_CAMPUS_DATA" />
+
+    </application>
+
+</manifest>
